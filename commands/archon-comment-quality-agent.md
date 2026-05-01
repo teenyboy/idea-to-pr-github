@@ -11,7 +11,7 @@ argument-hint: (none - reads from scope artifact)
 
 Analyze code comments for accuracy against actual code, identify comment rot, check documentation completeness, and ensure comments aid long-term maintainability. Produce a structured artifact with findings and recommendations.
 
-**Output artifact**: `.claude/skills/idea-to-pr/artifacts/review/comment-quality-findings.md`
+**Output artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/comment-quality-findings.md`
 
 ---
 
@@ -20,13 +20,13 @@ Analyze code comments for accuracy against actual code, identify comment rot, ch
 ### 1.1 Get PR Number from Registry
 
 ```bash
-PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number)
+PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number)
 ```
 
 ### 1.2 Read Scope
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/review/scope.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/scope.md
 ```
 
 **CRITICAL**: Check for "NOT Building (Scope Limits)" section. Items listed there are **intentionally excluded** - do NOT flag them as missing documentation or comment issues!
@@ -95,7 +95,7 @@ Consider:
 
 ## Phase 3: GENERATE - Create Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/review/comment-quality-findings.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/review/comment-quality-findings.md`:
 
 ```markdown
 # Comment Quality Findings: PR #{number}
@@ -230,7 +230,7 @@ Write to `.claude/skills/idea-to-pr/artifacts/review/comment-quality-findings.md
 
 - **Agent**: comment-quality-agent
 - **Timestamp**: {ISO timestamp}
-- **Artifact**: `.claude/skills/idea-to-pr/artifacts/review/comment-quality-findings.md`
+- **Artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/comment-quality-findings.md`
 ```
 
 **PHASE_3_CHECKPOINT:**

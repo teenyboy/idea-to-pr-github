@@ -11,7 +11,7 @@ argument-hint: (none - uses PR from scope)
 
 Ensure the PR branch is up-to-date with the latest main branch before review. Rebase if needed, resolve conflicts if any arise. This step is silent when no action is needed.
 
-**Output artifact**: `.claude/skills/idea-to-pr/artifacts/review/sync-report.md` (only if rebase/conflicts occurred)
+**Output artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/sync-report.md` (only if rebase/conflicts occurred)
 
 ---
 
@@ -20,13 +20,13 @@ Ensure the PR branch is up-to-date with the latest main branch before review. Re
 ### 1.1 Get PR Number from Registry
 
 ```bash
-PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number)
+PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number)
 ```
 
 ### 1.2 Read Scope
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/review/scope.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/scope.md
 ```
 
 Get branch names: `PR_HEAD` and `PR_BASE`.
@@ -237,7 +237,7 @@ Confirm local and remote match.
 
 ### 6.1 Create Sync Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/review/sync-report.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/review/sync-report.md`:
 
 ```markdown
 # Sync Report: PR #{number}
@@ -302,7 +302,7 @@ No conflicts encountered during rebase.
 
 ### 6.2 Update Scope Artifact
 
-Append to `.claude/skills/idea-to-pr/artifacts/review/scope.md`:
+Append to `.claude/skills/idea-to-pr-github/artifacts/review/scope.md`:
 
 ```markdown
 ---

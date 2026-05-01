@@ -11,7 +11,7 @@ argument-hint: (none - reads from scope artifact)
 
 Hunt for silent failures, inadequate error handling, broad catch blocks, and inappropriate fallback behavior. Produce a structured artifact with findings, fix suggestions with options, and reasoning.
 
-**Output artifact**: `.claude/skills/idea-to-pr/artifacts/review/error-handling-findings.md`
+**Output artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/error-handling-findings.md`
 
 ---
 
@@ -20,13 +20,13 @@ Hunt for silent failures, inadequate error handling, broad catch blocks, and ina
 ### 1.1 Get PR Number from Registry
 
 ```bash
-PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number)
+PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number)
 ```
 
 ### 1.2 Read Scope
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/review/scope.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/scope.md
 ```
 
 **CRITICAL**: Check for "NOT Building (Scope Limits)" section. Items listed there are **intentionally excluded** - do NOT flag them as bugs or missing features!
@@ -104,7 +104,7 @@ grep -r "console.error" src/ --include="*.ts" -B 2 -A 2 | head -30
 
 ## Phase 3: GENERATE - Create Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/review/error-handling-findings.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/review/error-handling-findings.md`:
 
 ```markdown
 # Error Handling Findings: PR #{number}
@@ -237,7 +237,7 @@ This catch block could silently hide:
 
 - **Agent**: error-handling-agent
 - **Timestamp**: {ISO timestamp}
-- **Artifact**: `.claude/skills/idea-to-pr/artifacts/review/error-handling-findings.md`
+- **Artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/error-handling-findings.md`
 ```
 
 **PHASE_3_CHECKPOINT:**

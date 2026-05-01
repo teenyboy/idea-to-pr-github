@@ -5,7 +5,7 @@ argument-hint: (no arguments - reads from workflow artifacts)
 
 # Confirm Plan Research
 
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -27,12 +27,12 @@ Plans can become stale:
 ### 1.1 Load Plan Context
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/plan-context.md
+cat .claude/skills/idea-to-pr-github/artifacts/plan-context.md
 ```
 
 If not found, STOP with error:
 ```
-❌ Plan context not found at .claude/skills/idea-to-pr/artifacts/plan-context.md
+❌ Plan context not found at .claude/skills/idea-to-pr-github/artifacts/plan-context.md
 
 Run archon-plan-setup first.
 ```
@@ -170,13 +170,13 @@ bun test --help 2>/dev/null || echo "test not available"
 
 ### 5.1 Write Confirmation Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/plan-confirmation.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/plan-confirmation.md`:
 
 ```markdown
 # Plan Confirmation
 
 **Generated**: {YYYY-MM-DD HH:MM}
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 **Status**: {CONFIRMED | WARNINGS | BLOCKED}
 
 ---
@@ -269,7 +269,7 @@ Revise the plan to address blockers, then re-run `archon-plan-setup`.
 ```markdown
 ## Plan Confirmed ✅
 
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 **Status**: Ready for implementation
 
 ### Verification Summary
@@ -290,7 +290,7 @@ These are minor and shouldn't block implementation.
 
 ### Artifact
 
-Confirmation written to: `.claude/skills/idea-to-pr/artifacts/plan-confirmation.md`
+Confirmation written to: `.claude/skills/idea-to-pr-github/artifacts/plan-confirmation.md`
 
 ### Next Step
 
@@ -302,7 +302,7 @@ Proceed to `archon-implement-tasks` to execute the plan.
 ```markdown
 ## Plan Blocked ❌
 
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 **Status**: Cannot proceed
 
 ### Blockers Found
@@ -320,7 +320,7 @@ The plan references files or patterns that no longer exist. Options:
 
 ### Artifact
 
-Details written to: `.claude/skills/idea-to-pr/artifacts/plan-confirmation.md`
+Details written to: `.claude/skills/idea-to-pr-github/artifacts/plan-confirmation.md`
 ```
 
 ---

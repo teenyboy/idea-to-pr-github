@@ -5,7 +5,7 @@ argument-hint: (no arguments - reads from workflow artifacts)
 
 # Implement Tasks
 
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -27,7 +27,7 @@ Execute each task from the plan, validating after every change.
 ### 1.1 Load Plan Context
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/plan-context.md
+cat .claude/skills/idea-to-pr-github/artifacts/plan-context.md
 ```
 
 Extract:
@@ -38,7 +38,7 @@ Extract:
 ### 1.2 Load Plan Confirmation
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/plan-confirmation.md
+cat .claude/skills/idea-to-pr-github/artifacts/plan-confirmation.md
 ```
 
 Check:
@@ -197,13 +197,13 @@ For each new/changed file, write tests that cover:
 
 ### 4.1 Write Progress Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/implementation.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/implementation.md`:
 
 ```markdown
 # Implementation Progress
 
 **Generated**: {YYYY-MM-DD HH:MM}
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 **Status**: {COMPLETE | IN_PROGRESS | BLOCKED}
 
 ---
@@ -299,7 +299,7 @@ Continue to `archon-validate` for full validation suite.
 ```markdown
 ## Implementation Complete
 
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 **Status**: ✅ All tasks executed
 
 ### Progress Summary
@@ -326,7 +326,7 @@ Continue to `archon-validate` for full validation suite.
 
 ### Artifact
 
-Progress written to: `.claude/skills/idea-to-pr/artifacts/implementation.md`
+Progress written to: `.claude/skills/idea-to-pr-github/artifacts/implementation.md`
 
 ### Next Step
 

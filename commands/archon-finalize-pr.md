@@ -5,7 +5,7 @@ argument-hint: (no arguments - reads from workflow artifacts)
 
 # Finalize Pull Request
 
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -24,9 +24,9 @@ Finalize the implementation and create the PR:
 ### 1.1 Load Workflow Artifacts
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/plan-context.md
-cat .claude/skills/idea-to-pr/artifacts/implementation.md
-cat .claude/skills/idea-to-pr/artifacts/validation.md
+cat .claude/skills/idea-to-pr-github/artifacts/plan-context.md
+cat .claude/skills/idea-to-pr-github/artifacts/implementation.md
+cat .claude/skills/idea-to-pr-github/artifacts/validation.md
 ```
 
 Extract:
@@ -170,7 +170,7 @@ git push origin HEAD
 ---
 
 **Plan**: `{plan-source-path}`
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 ```
 
 ### 3.2 Create or Update PR
@@ -179,20 +179,20 @@ git push origin HEAD
 
 ```bash
 # Write prepared body to file to avoid shell escaping
-cat > .claude/skills/idea-to-pr/artifacts/pr-body.md <<'EOF'
+cat > .claude/skills/idea-to-pr-github/artifacts/pr-body.md <<'EOF'
 {prepared-body}
 EOF
 
 gh pr create \
   --title "{plan-title}" \
-  --body-file .claude/skills/idea-to-pr/artifacts/pr-body.md \
+  --body-file .claude/skills/idea-to-pr-github/artifacts/pr-body.md \
   --base $BASE_BRANCH
 ```
 
 **If PR already exists**, update it:
 
 ```bash
-gh pr edit {pr-number} --body-file .claude/skills/idea-to-pr/artifacts/pr-body.md
+gh pr edit {pr-number} --body-file .claude/skills/idea-to-pr-github/artifacts/pr-body.md
 ```
 
 ### 3.3 Ensure Ready for Review
@@ -216,8 +216,8 @@ Write PR number for downstream review steps:
 ```bash
 PR_NUMBER=$(gh pr view --json number -q '.number')
 PR_URL=$(gh pr view --json url -q '.url')
-echo "$PR_NUMBER" > .claude/skills/idea-to-pr/artifacts/.pr-number
-echo "$PR_URL" > .claude/skills/idea-to-pr/artifacts/.pr-url
+echo "$PR_NUMBER" > .claude/skills/idea-to-pr-github/artifacts/.pr-number
+echo "$PR_URL" > .claude/skills/idea-to-pr-github/artifacts/.pr-url
 ```
 
 **PHASE_3_CHECKPOINT:**
@@ -234,13 +234,13 @@ echo "$PR_URL" > .claude/skills/idea-to-pr/artifacts/.pr-url
 
 ### 4.1 Write Final Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/pr-ready.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/pr-ready.md`:
 
 ```markdown
 # PR Ready for Review
 
 **Generated**: {YYYY-MM-DD HH:MM}
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -303,7 +303,7 @@ Continue to PR review workflow:
 ```markdown
 ## PR Ready for Review ✅
 
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 
 ### Pull Request
 
@@ -337,7 +337,7 @@ Continue to PR review workflow:
 
 ### Artifact
 
-Status written to: `.claude/skills/idea-to-pr/artifacts/pr-ready.md`
+Status written to: `.claude/skills/idea-to-pr-github/artifacts/pr-ready.md`
 
 ### Next Step
 

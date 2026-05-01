@@ -1,4 +1,4 @@
-# idea-to-pr
+# idea-to-pr-github
 
 A Claude Code skill for end-to-end feature development. Transforms a feature idea into a production-ready PR with automated implementation, validation, review, and auto-fix.
 
@@ -20,17 +20,17 @@ A Claude Code skill for end-to-end feature development. Transforms a feature ide
 ## Usage
 
 ```
-/idea-to-pr plan <feature description>
-/idea-to-pr implement
-/idea-to-pr validate
-/idea-to-pr review
-/idea-to-pr
+/idea-to-pr-github plan <feature description>
+/idea-to-pr-github implement
+/idea-to-pr-github validate
+/idea-to-pr-github review
+/idea-to-pr-github
 ```
 
 ## Directory Structure
 
 ```
-idea-to-pr/
+idea-to-pr-github/
 ├── SKILL.md              # Skill entry point with phase-by-phase instructions
 ├── workflow.yaml         # Workflow orchestration definition
 ├── README.md             # This file
@@ -76,11 +76,11 @@ idea-to-pr/
 
 ## Setup
 
-The skill is auto-discovered when placed in `.claude/skills/idea-to-pr/`. No additional configuration is needed.
+The skill is auto-discovered when placed in `.claude/skills/idea-to-pr-github/`. No additional configuration is needed.
 
 For workflow artifacts:
 ```bash
-export SKILL_DIR=".claude/skills/idea-to-pr"
+export SKILL_DIR=".claude/skills/idea-to-pr-github"
 export ARTIFACTS_DIR="$SKILL_DIR/artifacts"
 ```
 

@@ -6,7 +6,7 @@ argument-hint: <path/to/plan.md>
 # Plan Setup
 
 **Plan**: $ARGUMENTS
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -29,12 +29,12 @@ Prepare everything needed for plan implementation:
 **Check in order:**
 
 1. **If `$ARGUMENTS` provided**: Use that path
-2. **If plan already in workflow artifacts**: Use `.claude/skills/idea-to-pr/artifacts/plan.md`
+2. **If plan already in workflow artifacts**: Use `.claude/skills/idea-to-pr-github/artifacts/plan.md`
 
 ```bash
 # Check if plan was created by archon-create-plan in this workflow
-if [ -f ".claude/skills/idea-to-pr/artifacts/plan.md" ]; then
-  PLAN_PATH=".claude/skills/idea-to-pr/artifacts/plan.md"
+if [ -f ".claude/skills/idea-to-pr-github/artifacts/plan.md" ]; then
+  PLAN_PATH=".claude/skills/idea-to-pr-github/artifacts/plan.md"
   echo "Using plan from workflow: $PLAN_PATH"
 elif [ -n "$ARGUMENTS" ] && [ -f "$ARGUMENTS" ]; then
   PLAN_PATH="$ARGUMENTS"
@@ -168,13 +168,13 @@ If no commits yet (fresh branch), skip push - it will happen after implementatio
 
 ### 3.2 Write Context Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/plan-context.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/plan-context.md`:
 
 ```markdown
 # Plan Context
 
 **Generated**: {YYYY-MM-DD HH:MM}
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 **Plan Source**: $ARGUMENTS
 
 ---
@@ -275,7 +275,7 @@ bun run build
 ## Plan Setup Complete
 
 **Plan**: `$ARGUMENTS`
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 
 ### Branch
 
@@ -298,7 +298,7 @@ bun run build
 
 ### Artifact
 
-Context written to: `.claude/skills/idea-to-pr/artifacts/plan-context.md`
+Context written to: `.claude/skills/idea-to-pr-github/artifacts/plan-context.md`
 
 ### Next Step
 

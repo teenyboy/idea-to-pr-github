@@ -1,4 +1,4 @@
-name: archon-idea-to-pr
+name: archon-idea-to-pr-github
 description: |
   Use when: You have a feature idea or description and want end-to-end development.
   Input: Feature description in natural language, or path to a PRD file

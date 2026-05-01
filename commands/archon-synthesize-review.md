@@ -11,7 +11,7 @@ argument-hint: (none - reads from review artifacts)
 
 Read all parallel review agent artifacts, synthesize findings into a consolidated report, create a master artifact, and post a comprehensive review comment to the GitHub PR.
 
-**Output artifact**: `.claude/skills/idea-to-pr/artifacts/review/consolidated-review.md`
+**Output artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/consolidated-review.md`
 **GitHub action**: Post PR comment with full review
 
 ---
@@ -21,24 +21,24 @@ Read all parallel review agent artifacts, synthesize findings into a consolidate
 ### 1.1 Get PR Number from Registry
 
 ```bash
-PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number)
+PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number)
 ```
 
 ### 1.2 Read Scope
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/review/scope.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/scope.md
 ```
 
 ### 1.3 Read All Agent Artifacts
 
 ```bash
 # Read each agent's findings
-cat .claude/skills/idea-to-pr/artifacts/review/code-review-findings.md
-cat .claude/skills/idea-to-pr/artifacts/review/error-handling-findings.md
-cat .claude/skills/idea-to-pr/artifacts/review/test-coverage-findings.md
-cat .claude/skills/idea-to-pr/artifacts/review/comment-quality-findings.md
-cat .claude/skills/idea-to-pr/artifacts/review/docs-impact-findings.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/code-review-findings.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/error-handling-findings.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/test-coverage-findings.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/comment-quality-findings.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/docs-impact-findings.md
 ```
 
 **PHASE_1_CHECKPOINT:**
@@ -100,7 +100,7 @@ By agent:
 
 ## Phase 3: GENERATE - Create Consolidated Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/review/consolidated-review.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/review/consolidated-review.md`:
 
 ```markdown
 # Consolidated Review: PR #{number}
@@ -245,7 +245,7 @@ If not addressing in this PR, create issues for:
 ## Metadata
 
 - **Synthesized**: {ISO timestamp}
-- **Artifact**: `.claude/skills/idea-to-pr/artifacts/review/consolidated-review.md`
+- **Artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/consolidated-review.md`
 ```
 
 **PHASE_3_CHECKPOINT:**
@@ -367,7 +367,7 @@ gh pr comment {number} --body "$(cat <<'EOF'
 ---
 
 *Reviewed by Archon comprehensive-pr-review workflow*
-*Artifacts: `.claude/skills/idea-to-pr/artifacts/review/`*
+*Artifacts: `.claude/skills/idea-to-pr-github/artifacts/review/`*
 EOF
 )"
 ```

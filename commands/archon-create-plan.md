@@ -6,7 +6,7 @@ argument-hint: <feature description | path/to/prd.md>
 # Create Implementation Plan
 
 **Input**: $ARGUMENTS
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -20,7 +20,7 @@ Transform "$ARGUMENTS" into a battle-tested implementation plan through systemat
 
 **Agent Strategy**: Use Task tool with subagent_type="Explore" for codebase intelligence gathering. This ensures thorough pattern discovery before any external research.
 
-**Output**: `.claude/skills/idea-to-pr/artifacts/plan.md`
+**Output**: `.claude/skills/idea-to-pr-github/artifacts/plan.md`
 
 ---
 
@@ -343,7 +343,7 @@ NOT_BUILDING (explicit scope limits):
 
 ### 6.2 Write Plan
 
-Write to `.claude/skills/idea-to-pr/artifacts/plan.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/plan.md`:
 
 ```markdown
 # Feature: {Feature Name}
@@ -569,7 +569,7 @@ Also update the PRD file:
 
 **PHASE_6_CHECKPOINT:**
 
-- [ ] Plan file written to `.claude/skills/idea-to-pr/artifacts/plan.md`
+- [ ] Plan file written to `.claude/skills/idea-to-pr-github/artifacts/plan.md`
 - [ ] All sections populated with actual codebase data
 - [ ] If PRD: source file updated
 
@@ -618,8 +618,8 @@ If NO → add missing context to plan.
 ```markdown
 ## Plan Created
 
-**File**: `.claude/skills/idea-to-pr/artifacts/plan.md`
-**Workflow ID**: `idea-to-pr`
+**File**: `.claude/skills/idea-to-pr-github/artifacts/plan.md`
+**Workflow ID**: `idea-to-pr-github`
 
 {If from PRD:}
 **Source PRD**: `{prd-file-path}`
@@ -687,4 +687,4 @@ Plan ready. Proceeding to implementation setup.
 - **VALIDATION_DEFINED**: Every task has executable verification command
 - **UX_DOCUMENTED**: Before/After transformation is visually clear with data flows
 - **ONE_PASS_TARGET**: Confidence score 8+ indicates high likelihood of first-attempt success
-- **ARTIFACT_WRITTEN**: Plan saved to `.claude/skills/idea-to-pr/artifacts/plan.md`
+- **ARTIFACT_WRITTEN**: Plan saved to `.claude/skills/idea-to-pr-github/artifacts/plan.md`

@@ -5,7 +5,7 @@ argument-hint: (no arguments - reads from workflow artifacts)
 
 # Validate Implementation
 
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -22,7 +22,7 @@ This is a focused step: run checks, fix issues, repeat until green.
 ### 1.1 Load Plan Context
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/plan-context.md
+cat .claude/skills/idea-to-pr-github/artifacts/plan-context.md
 ```
 
 Extract the "Validation Commands" section.
@@ -150,13 +150,13 @@ Run each check in order. Fix any failures before proceeding.
 
 ### 3.1 Write Validation Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/validation.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/validation.md`:
 
 ```markdown
 # Validation Results
 
 **Generated**: {YYYY-MM-DD HH:MM}
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 **Status**: {ALL_PASS | FIXED | BLOCKED}
 
 ---
@@ -274,7 +274,7 @@ Continue to `archon-finalize-pr` to update PR and mark ready for review.
 ```markdown
 ## Validation Complete ✅
 
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 
 ### Results
 
@@ -295,7 +295,7 @@ Continue to `archon-finalize-pr` to update PR and mark ready for review.
 
 ### Artifact
 
-Results written to: `.claude/skills/idea-to-pr/artifacts/validation.md`
+Results written to: `.claude/skills/idea-to-pr-github/artifacts/validation.md`
 
 ### Next Step
 
@@ -307,7 +307,7 @@ Proceed to `archon-finalize-pr` to update PR and mark ready for review.
 ```markdown
 ## Validation Blocked ❌
 
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 
 ### Failed Check
 
@@ -326,7 +326,7 @@ This issue requires manual intervention:
 
 ### Artifact
 
-Partial results written to: `.claude/skills/idea-to-pr/artifacts/validation.md`
+Partial results written to: `.claude/skills/idea-to-pr-github/artifacts/validation.md`
 ```
 
 ---

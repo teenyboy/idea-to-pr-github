@@ -11,7 +11,7 @@ argument-hint: (none - reads from scope artifact)
 
 Review the PR for code quality, CLAUDE.md compliance, patterns, and bugs. Produce a structured artifact with findings, fix suggestions with multiple options, and reasoning.
 
-**Output artifact**: `.claude/skills/idea-to-pr/artifacts/review/code-review-findings.md`
+**Output artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/code-review-findings.md`
 
 ---
 
@@ -20,13 +20,13 @@ Review the PR for code quality, CLAUDE.md compliance, patterns, and bugs. Produc
 ### 1.1 Get PR Number from Registry
 
 ```bash
-PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number)
+PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number)
 ```
 
 ### 1.2 Read Scope
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/review/scope.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/scope.md
 ```
 
 Note:
@@ -124,7 +124,7 @@ grep -r "interface {Name}\|class {Name}\|type {Name}" packages/ --include="*.ts"
 
 ## Phase 3: GENERATE - Create Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/review/code-review-findings.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/review/code-review-findings.md`:
 
 ```markdown
 # Code Review Findings: PR #{number}
@@ -241,7 +241,7 @@ Write to `.claude/skills/idea-to-pr/artifacts/review/code-review-findings.md`:
 
 - **Agent**: code-review-agent
 - **Timestamp**: {ISO timestamp}
-- **Artifact**: `.claude/skills/idea-to-pr/artifacts/review/code-review-findings.md`
+- **Artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/code-review-findings.md`
 ```
 
 **PHASE_3_CHECKPOINT:**
@@ -257,7 +257,7 @@ Write to `.claude/skills/idea-to-pr/artifacts/review/code-review-findings.md`:
 ### 4.1 Verify File Exists
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/review/code-review-findings.md | head -20
+cat .claude/skills/idea-to-pr-github/artifacts/review/code-review-findings.md | head -20
 ```
 
 ### 4.2 Check Structure

@@ -20,8 +20,8 @@ Verify the PR is in a reviewable state, gather all context needed for the parall
 ### 1.1 Get PR Number
 
 ```bash
-if [ -f ".claude/skills/idea-to-pr/artifacts/.pr-number" ]; then
-  PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number | tr -d '\n' | tr -d ' ')
+if [ -f ".claude/skills/idea-to-pr-github/artifacts/.pr-number" ]; then
+  PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number | tr -d '\n' | tr -d ' ')
   if ! echo "$PR_NUMBER" | grep -qE '^[0-9]+$'; then
     PR_NUMBER=""
   fi
@@ -43,7 +43,7 @@ if [ -z "$PR_NUMBER" ]; then
 fi
 
 # Write to registry for downstream steps (if not already there)
-echo "$PR_NUMBER" > .claude/skills/idea-to-pr/artifacts/.pr-number
+echo "$PR_NUMBER" > .claude/skills/idea-to-pr-github/artifacts/.pr-number
 ```
 
 ### 1.2 Fetch PR Details
@@ -259,10 +259,10 @@ Check for artifacts from EITHER workflow type:
 
 ```bash
 # Option 1: Plan-based workflow (archon-plan-to-merge)
-ls -t .claude/skills/idea-to-pr/artifacts/../runs/*/plan-context.md 2>/dev/null | head -1
+ls -t .claude/skills/idea-to-pr-github/artifacts/../runs/*/plan-context.md 2>/dev/null | head -1
 
 # Option 2: Issue-based workflow (archon-fix-github-issue)
-ls -t .claude/skills/idea-to-pr/artifacts/../runs/*/investigation.md 2>/dev/null | head -1
+ls -t .claude/skills/idea-to-pr-github/artifacts/../runs/*/investigation.md 2>/dev/null | head -1
 ```
 
 ### 3.5.2 Extract Scope Limits
@@ -271,14 +271,14 @@ ls -t .claude/skills/idea-to-pr/artifacts/../runs/*/investigation.md 2>/dev/null
 
 ```bash
 # Extract the NOT Building section
-sed -n '/## NOT Building/,/^## /p' .claude/skills/idea-to-pr/artifacts/../runs/*/plan-context.md | head -30
+sed -n '/## NOT Building/,/^## /p' .claude/skills/idea-to-pr-github/artifacts/../runs/*/plan-context.md | head -30
 ```
 
 **If investigation.md exists** (from issue workflow):
 
 ```bash
 # Extract the Scope Boundaries / OUT OF SCOPE section
-sed -n '/## Scope Boundaries/,/^## /p' .claude/skills/idea-to-pr/artifacts/../runs/*/investigation.md | head -30
+sed -n '/## Scope Boundaries/,/^## /p' .claude/skills/idea-to-pr-github/artifacts/../runs/*/investigation.md | head -30
 ```
 
 **These are INTENTIONAL exclusions** - do NOT flag them as bugs or missing features!
@@ -287,14 +287,14 @@ sed -n '/## Scope Boundaries/,/^## /p' .claude/skills/idea-to-pr/artifacts/../ru
 
 ```bash
 # Look for implementation report (either workflow)
-ls -t .claude/skills/idea-to-pr/artifacts/../runs/*/implementation.md 2>/dev/null | head -1
+ls -t .claude/skills/idea-to-pr-github/artifacts/../runs/*/implementation.md 2>/dev/null | head -1
 ```
 
 **If implementation.md exists**, note any deviations:
 
 ```bash
 # Extract deviations section
-sed -n '/## Deviations/,/^## /p' .claude/skills/idea-to-pr/artifacts/../runs/*/implementation.md | head -20
+sed -n '/## Deviations/,/^## /p' .claude/skills/idea-to-pr-github/artifacts/../runs/*/implementation.md | head -20
 ```
 
 **PHASE_3.5_CHECKPOINT:**
@@ -309,19 +309,19 @@ sed -n '/## Deviations/,/^## /p' .claude/skills/idea-to-pr/artifacts/../runs/*/i
 ### 4.1 Create Directory Structure
 
 ```bash
-mkdir -p .claude/skills/idea-to-pr/artifacts/review
+mkdir -p .claude/skills/idea-to-pr-github/artifacts/review
 ```
 
 ### 4.2 Clean Stale Artifacts
 
 ```bash
 # Remove review directories older than 7 days
-find .claude/skills/idea-to-pr/artifacts/../reviews/pr-* -maxdepth 0 -mtime +7 -exec rm -rf {} \; 2>/dev/null || true
+find .claude/skills/idea-to-pr-github/artifacts/../reviews/pr-* -maxdepth 0 -mtime +7 -exec rm -rf {} \; 2>/dev/null || true
 ```
 
 ### 4.3 Create Scope Manifest
 
-Write `.claude/skills/idea-to-pr/artifacts/review/scope.md`:
+Write `.claude/skills/idea-to-pr-github/artifacts/review/scope.md`:
 
 ```markdown
 # PR Review Scope: #{number}
@@ -432,7 +432,7 @@ _No workflow artifacts found - this appears to be a manual PR._
 ## Metadata
 
 - **Scope created**: {ISO timestamp}
-- **Artifact path**: `.claude/skills/idea-to-pr/artifacts/review/`
+- **Artifact path**: `.claude/skills/idea-to-pr-github/artifacts/review/`
 ```
 
 **PHASE_4_CHECKPOINT:**
@@ -492,7 +492,7 @@ Then re-request the review: `@archon review this PR`
 - Config: {count} files
 
 ### Artifacts Directory
-`.claude/skills/idea-to-pr/artifacts/review/`
+`.claude/skills/idea-to-pr-github/artifacts/review/`
 
 ### Next Step
 Launching 5 parallel review agents...

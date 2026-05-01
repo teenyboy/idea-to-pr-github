@@ -5,7 +5,7 @@ argument-hint: (no arguments - reads from workflow artifacts)
 
 # Workflow Summary
 
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 
 ---
 
@@ -31,10 +31,10 @@ Create the final summary report for the workflow run:
 
 ```bash
 # List all artifacts from this workflow run
-ls -la .claude/skills/idea-to-pr/artifacts/
+ls -la .claude/skills/idea-to-pr-github/artifacts/
 
 # Read each one
-for file in .claude/skills/idea-to-pr/artifacts/*.md; do
+for file in .claude/skills/idea-to-pr-github/artifacts/*.md; do
   echo "=== $file ==="
   cat "$file"
 done
@@ -53,16 +53,16 @@ done
 
 ```bash
 # Read review artifacts from workflow-scoped directory
-ls -la .claude/skills/idea-to-pr/artifacts/review/
+ls -la .claude/skills/idea-to-pr-github/artifacts/review/
 
 # Read each review finding
-for file in .claude/skills/idea-to-pr/artifacts/review/*.md; do
+for file in .claude/skills/idea-to-pr-github/artifacts/review/*.md; do
   echo "=== $file ==="
   cat "$file"
 done
 ```
 
-**Expected review artifacts** (in `runs/idea-to-pr/review/`):
+**Expected review artifacts** (in `runs/idea-to-pr-github/review/`):
 - `scope.md` - Files changed, scope limits, focus areas
 - `code-review-findings.md` - Code quality issues
 - `error-handling-findings.md` - Silent failures, catch blocks
@@ -324,7 +324,7 @@ These were **intentionally excluded** from scope:
 
 ---
 
-**Artifacts**: `.claude/skills/idea-to-pr/artifacts/`
+**Artifacts**: `.claude/skills/idea-to-pr-github/artifacts/`
 ```
 
 ### 4.2 Post to GitHub
@@ -344,13 +344,13 @@ gh pr comment {pr-number} --body "{formatted-summary}"
 
 ### 5.1 Write Summary Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/workflow-summary.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/workflow-summary.md`:
 
 ```markdown
 # Workflow Summary
 
 **Generated**: {YYYY-MM-DD HH:MM}
-**Workflow ID**: idea-to-pr
+**Workflow ID**: idea-to-pr-github
 **PR**: #{number}
 
 ---
@@ -434,14 +434,14 @@ Posted to: {PR URL}#comment-{id}
 Create symlink for backward compatibility with PR-based artifact lookup:
 
 ```bash
-PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number 2>/dev/null)
+PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number 2>/dev/null)
 if [ -n "$PR_NUMBER" ]; then
-  mkdir -p .claude/skills/idea-to-pr/artifacts/../reviews
-  ln -sfn ../runs/idea-to-pr/review .claude/skills/idea-to-pr/artifacts/../reviews/pr-$PR_NUMBER
+  mkdir -p .claude/skills/idea-to-pr-github/artifacts/../reviews
+  ln -sfn ../runs/idea-to-pr-github/review .claude/skills/idea-to-pr-github/artifacts/../reviews/pr-$PR_NUMBER
 fi
 ```
 
-This allows legacy tools to find review artifacts at `.claude/skills/idea-to-pr/artifacts/../reviews/pr-{number}/`.
+This allows legacy tools to find review artifacts at `.claude/skills/idea-to-pr-github/artifacts/../reviews/pr-{number}/`.
 
 **PHASE_5.5_CHECKPOINT:**
 
@@ -454,7 +454,7 @@ This allows legacy tools to find review artifacts at `.claude/skills/idea-to-pr/
 ```markdown
 ## Workflow Complete 🎉
 
-**Workflow ID**: `idea-to-pr`
+**Workflow ID**: `idea-to-pr-github`
 **PR**: #{number} - {title}
 
 ### Summary
@@ -482,8 +482,8 @@ Summary comment added to PR with:
 
 ### Artifacts
 
-- Summary: `.claude/skills/idea-to-pr/artifacts/workflow-summary.md`
-- All artifacts: `.claude/skills/idea-to-pr/artifacts/`
+- Summary: `.claude/skills/idea-to-pr-github/artifacts/workflow-summary.md`
+- All artifacts: `.claude/skills/idea-to-pr-github/artifacts/`
 ```
 
 ---

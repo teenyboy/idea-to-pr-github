@@ -11,7 +11,7 @@ argument-hint: (none - reads from scope artifact)
 
 Analyze test coverage for the PR changes. Identify critical gaps, evaluate test quality, and ensure tests verify behavior (not implementation). Produce a structured artifact with findings and recommendations.
 
-**Output artifact**: `.claude/skills/idea-to-pr/artifacts/review/test-coverage-findings.md`
+**Output artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/test-coverage-findings.md`
 
 ---
 
@@ -20,13 +20,13 @@ Analyze test coverage for the PR changes. Identify critical gaps, evaluate test 
 ### 1.1 Get PR Number from Registry
 
 ```bash
-PR_NUMBER=$(cat .claude/skills/idea-to-pr/artifacts/.pr-number)
+PR_NUMBER=$(cat .claude/skills/idea-to-pr-github/artifacts/.pr-number)
 ```
 
 ### 1.2 Read Scope
 
 ```bash
-cat .claude/skills/idea-to-pr/artifacts/review/scope.md
+cat .claude/skills/idea-to-pr-github/artifacts/review/scope.md
 ```
 
 Note which files are source vs test files.
@@ -100,7 +100,7 @@ grep -r "describe\|it\|test\(" src/ --include="*.test.ts" | head -20
 
 ## Phase 3: GENERATE - Create Artifact
 
-Write to `.claude/skills/idea-to-pr/artifacts/review/test-coverage-findings.md`:
+Write to `.claude/skills/idea-to-pr-github/artifacts/review/test-coverage-findings.md`:
 
 ```markdown
 # Test Coverage Findings: PR #{number}
@@ -254,7 +254,7 @@ describe('{feature}', () => {
 
 - **Agent**: test-coverage-agent
 - **Timestamp**: {ISO timestamp}
-- **Artifact**: `.claude/skills/idea-to-pr/artifacts/review/test-coverage-findings.md`
+- **Artifact**: `.claude/skills/idea-to-pr-github/artifacts/review/test-coverage-findings.md`
 ```
 
 **PHASE_3_CHECKPOINT:**
